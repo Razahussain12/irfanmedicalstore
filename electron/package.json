@@ -1,0 +1,52 @@
+{
+  "name": "irfan-pharmacy-electron",
+  "version": "1.0.0",
+  "description": "Irfan Pharmacy Desktop Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "electron": "^38.0.0",
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.1.4"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.irfanpharmacy.desktop",
+    "productName": "Irfan Pharmacy",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "assets/**/*",
+      "../frontend/dist/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "keywords": [
+    "pharmacy",
+    "management",
+    "desktop",
+    "electron"
+  ],
+  "author": "Irfan Pharmacy",
+  "license": "MIT"
+}
